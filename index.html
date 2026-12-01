@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0b0a">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <title>SIGNALIS – Plakate</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%230c0b0a' width='64' height='64'/%3E%3Cpath fill='%23e8dcc8' d='M32 44 L20 20 H44 Z' fill-rule='evenodd'/%3E%3Cpath fill='none' stroke='%23e8dcc8' stroke-width='2.2' d='M32 40 L24 24 H40 Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0b0a;
+      --bg-2: #161310;
+      --paper: #e8dcc8;
+      --paper-dim: #c9bba3;
+      --red: #b33c34;
+      --red-soft: #d46a5c;
+      --line: rgba(232, 220, 200, 0.22);
+      --shadow: rgba(0, 0, 0, 0.55);
+      --safe-t: max(0.7rem, env(safe-area-inset-top));
+      --safe-b: max(0.7rem, env(safe-area-inset-bottom));
+      --safe-l: max(0.8rem, env(safe-area-inset-left));
+      --safe-r: max(0.8rem, env(safe-area-inset-right));
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--paper);
+      font-family: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      overflow: hidden;
+      min-height: 100dvh;
+      cursor: default;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    /* SVG ignores the HTML hidden attribute in some browsers */
+    svg[hidden] { display: none !important; }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 40%, #1a1713 0%, var(--bg) 68%);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+      padding:
+        calc(var(--safe-t) + 2.6rem)
+        calc(var(--safe-r) + 0.4rem)
+        calc(var(--safe-b) + 3.6rem)
+        calc(var(--safe-l) + 0.4rem);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .slide-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      width: min(920px, 100%);
+      margin: 0 auto;
+      gap: 0.85rem;
+    }
+
+    .block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      width: 100%;
+      max-height: 100%;
+      min-height: 0;
+    }
+
+    /* Title & end */
+    .card {
+      text-align: center;
+      max-width: 36rem;
+      padding: 0 0.8rem;
+    }
+
+    .emblem {
+      width: 2.1rem;
+      height: 1.85rem;
+      margin: 0 auto 1.35rem;
+      opacity: 0.9;
+    }
+
+    .kicker {
+      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.42em;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--paper-dim);
+      margin-bottom: 0.55rem;
+    }
+
+    .display {
+      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-weight: 500;
+      font-size: clamp(3rem, 14vw, 5.6rem);
+      letter-spacing: 0.06em;
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .rule {
+      display: block;
+      width: 4.5rem;
+      height: 1px;
+      background: var(--paper);
+      margin: 1.15rem auto 1.05rem;
+      opacity: 0.7;
+    }
+
+    .subdisplay {
+      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-weight: 400;
+      font-size: clamp(1.15rem, 4.6vw, 1.7rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--paper);
+    }
+
+    .lede {
+      margin-top: 1.6rem;
+      font-size: clamp(1.05rem, 2.8vw, 1.25rem);
+      line-height: 1.55;
+      color: var(--paper-dim);
+    }
+
+    .lede strong { color: var(--paper); font-weight: 600; }
+
+    .hint {
+      margin-top: 2rem;
+      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--paper-dim);
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+    }
+
+    /* Posters */
+    .poster-frame {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .poster-frame img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 18px 50px var(--shadow),
+        0 2px 6px rgba(0, 0, 0, 0.5);
+      background: #111;
+    }
+
+    .caption {
+      flex: 0 0 auto;
+      width: min(38rem, 100%);
+      text-align: center;
+      padding: 0.15rem 0.7rem 0;
+    }
+
+    .caption h2 {
+      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-weight: 500;
+      font-size: clamp(1.2rem, 4vw, 1.7rem);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+
+    .caption p {
+      font-size: clamp(1rem, 2.7vw, 1.15rem);
+      line-height: 1.5;
+      color: var(--paper-dim);
+    }
+
+    .caption p + p { margin-top: 0.4rem; }
+
+    .personal {
+      color: var(--paper) !important;
+      font-style: italic;
+    }
+
+    /* End slide token */
+    .thanks {
+      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-weight: 500;
+      font-size: clamp(2.2rem, 9vw, 3.6rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .token-box {
+      margin: 1.5rem auto 0.7rem;
+      padding: 0.85rem 1.3rem 0.75rem;
+      border: 1px solid var(--paper);
+      width: max-content;
+      max-width: calc(100% - 1rem);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .token {
+      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.7rem, 7vw, 2.5rem);
+      letter-spacing: 0.16em;
+      line-height: 1;
+      color: var(--paper);
+      user-select: text;
+      -webkit-user-select: all;
+    }
+
+    .token-help {
+      margin-top: 0.9rem;
+      font-size: clamp(1.02rem, 2.8vw, 1.18rem);
+      line-height: 1.5;
+      color: var(--paper);
+    }
+
+    .credits {
+      margin-top: 2.1rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--paper-dim);
+    }
+
+    /* Chrome UI */
+    .topbar, .bottombar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .topbar {
+      top: 0;
+      justify-content: flex-end;
+      padding: var(--safe-t) var(--safe-r) 0 0;
+    }
+
+    .bottombar {
+      bottom: 0;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0 var(--safe-l) var(--safe-b) var(--safe-r);
+      padding-left: max(var(--safe-l), 0.5rem);
+      padding-right: max(var(--safe-r), 0.5rem);
+      padding-bottom: max(var(--safe-b), 0.55rem);
+    }
+
+    .icon-btn, .nav-btn {
+      pointer-events: auto;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      padding: 0.45rem 0.7rem;
+      color: var(--paper);
+      opacity: 0.85;
+      border: 1px solid transparent;
+      border-radius: 2px;
+    }
+
+    .icon-btn:hover, .nav-btn:hover { opacity: 1; }
+    .icon-btn:focus-visible, .nav-btn:focus-visible {
+      outline: 1px solid var(--paper);
+      outline-offset: 2px;
+    }
+
+    .nav-btn {
+      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-btn[disabled] {
+      opacity: 0.22;
+      cursor: default;
+    }
+
+    .progress {
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .dots {
+      display: flex;
+      gap: 0.38rem;
+      align-items: center;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--paper);
+      opacity: 0.28;
+    }
+
+    .dot.on { opacity: 1; background: var(--red-soft); }
+
+    .count {
+      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--paper-dim);
+      tabular-nums: true;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Overlays: grain, scanlines, vignette, flicker */
+    .vignette, .scanlines, .grain, .flicker {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .vignette {
+      z-index: 7;
+      background: radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.42) 100%);
+    }
+
+    .scanlines {
+      z-index: 9;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(12, 10, 8, 0.16) 2px,
+        rgba(12, 10, 8, 0.16) 3px
+      );
+      mix-blend-mode: multiply;
+      opacity: 0.45;
+    }
+
+    .grain {
+      z-index: 10;
+      opacity: 0.09;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    .flicker {
+      z-index: 11;
+      background: rgba(255, 244, 220, 0.015);
+      animation: flicker 7s ease-in-out infinite;
+    }
+
+    @keyframes flicker {
+      0%, 86%, 100% { opacity: 1; }
+      88% { opacity: 0.55; }
+      90% { opacity: 1; }
+      97% { opacity: 0.7; }
+      98.5% { opacity: 1; }
+    }
+
+    .corner {
+      position: fixed;
+      z-index: 6;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      border-color: var(--line);
+      border-style: solid;
+    }
+    .corner.tl { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+    .corner.tr { top: 10px; right: 10px; border-width: 1px 1px 0 0; }
+    .corner.bl { bottom: 10px; left: 10px; border-width: 0 0 1px 1px; }
+    .corner.br { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+
+    @media (max-width: 640px) {
+      .corner { display: none; }
+    }
+
+    @media (min-width: 800px) {
+      .slide {
+        padding:
+          calc(var(--safe-t) + 3rem)
+          2rem
+          calc(var(--safe-b) + 4rem)
+          2rem;
+      }
+      .slide-inner { gap: 1.1rem; }
+    }
+
+    @media (max-height: 700px) {
+      .lede { margin-top: 1.1rem; }
+      .hint { margin-top: 1.2rem; }
+      .caption p { font-size: 0.98rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide { transition: none; }
+      .hint, .flicker { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <!-- 1. Title -->
+    <section class="slide active" data-slide="0" aria-label="Titel">
+      <div class="slide-inner">
+        <div class="card">
+          <svg class="emblem" viewBox="0 0 48 42" aria-hidden="true">
+            <polygon points="24,40 4,6 44,6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          </svg>
+          <p class="kicker">Ein kleines Geschenk von Robert</p>
+          <h1 class="display">Signalis</h1>
+          <span class="rule"></span>
+          <p class="subdisplay">Plakate aus Eusan</p>
+          <p class="lede">Sechs Propagandaplakate aus dem Spiel <strong>SIGNALIS</strong>. Sie stammen aus der fiktiven Nation Eusan und sind im Stil alter Wandbilder gehalten.</p>
+          <p class="hint">Tippe, um zu beginnen</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Kitezh -->
+    <section class="slide" data-slide="1" aria-label="Kitezh erwartet Befreiung">
+      <div class="slide-inner">
+        <div class="block">
+        <div class="poster-frame">
+          <img src="img/01-kitezh.jpg" width="1106" height="1800" alt="Orangefarbenes Plakat: KITEZH erwartet Befreiung, darunter ein Schaufelradbagger und ein umgedrehtes Dreieck.">
+        </div>
+        <div class="caption">
+          <h2>Kitezh erwartet Befreiung!</h2>
+          <p>Ein orangefarbenes Plakat mit einem großen Schaufelradbagger, wie man ihn aus dem Tagebau kennt. Im Spiel ist Kitezh eine der Welten der Nation Eusan.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Wiedervereinigung -->
+    <section class="slide" data-slide="2" aria-label="Wiedervereinigung um jeden Preis">
+      <div class="slide-inner">
+        <div class="block">
+        <div class="poster-frame">
+          <img src="img/02-wiedervereinigung.jpg" width="1800" height="896" alt="Querformatiges Plakat: Wiedervereinigung um jeden Preis, mit Geschützen im Wasser und den Zielen Kitezh und Buyan.">
+        </div>
+        <div class="caption">
+          <h2>Wiedervereinigung – um jeden Preis!</h2>
+          <p>Auf dem Wasser stehen schwere Geschütze, am Himmel sind Kitezh und Buyan als Ziele markiert. Das Plakat gehört zur Spielwelt der Nation Eusan.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Regel der 6 -->
+    <section class="slide" data-slide="3" aria-label="Denk an die Regel der 6">
+      <div class="slide-inner">
+        <div class="block">
+        <div class="poster-frame">
+          <img src="img/03-regel-der-6.jpg" width="374" height="607" alt="Rotes Plakat: Denk an die Regel der 6. Eine große Sechs und die Zeile: Trag nie mehr als sechs Gegenstände bei dir.">
+        </div>
+        <div class="caption">
+          <h2>Denk an die Regel der 6</h2>
+          <p>„Trag nie mehr als sechs Gegenstände bei dir!“ Ein rotes Merkblatt mit einer großen Sechs. Im Spiel eine alltagsnahe Vorschrift in der Nation Eusan.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Vineta -->
+    <section class="slide" data-slide="4" aria-label="Vineta, Wiege der Menschheit">
+      <div class="slide-inner">
+        <div class="block">
+        <div class="poster-frame">
+          <img src="img/04-vineta.jpg" width="374" height="607" alt="Blaues Plakat: Vineta, Wiege der Menschheit. Hohe Gebäude stehen im Wasser unter einem weiten Himmel.">
+        </div>
+        <div class="caption">
+          <h2>Vineta – Wiege der Menschheit</h2>
+          <p>Hohe Gebäude stehen im Wasser unter einem weiten Himmel. Vineta ist im Spiel die Heimatwelt der Menschen in der Nation Eusan.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Heimat -->
+    <section class="slide" data-slide="5" aria-label="Heimat, Herz der Revolution">
+      <div class="slide-inner">
+        <div class="block">
+        <div class="poster-frame">
+          <img src="img/05-heimat.png" width="881" height="1440" alt="Olivenfarbenes Plakat: Heimat, Herz der Revolution. Ein hohes, turmartiges Bauwerk unter einem gelben Stern.">
+        </div>
+        <div class="caption">
+          <h2>Heimat – Herz der Revolution</h2>
+          <p>Ein hohes, turmartiges Bauwerk unter einem Stern. „Heimat“ ist im Spiel eine zentrale Welt der Nation Eusan.</p>
+          <p class="personal">Für Robert gehört zu Heimat auch Walddrehna und die Pilzheide.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Aufzeichnungen -->
+    <section class="slide" data-slide="6" aria-label="Aufzeichnungen führen">
+      <div class="slide-inner">
+        <div class="block">
+        <div class="poster-frame">
+          <img src="img/06-aufzeichnungen.jpg" width="639" height="1041" alt="Rotes Plakat: Aufzeichnungen führen. Ein Datenband und die Zeile Alles protokollieren.">
+        </div>
+        <div class="caption">
+          <h2>Aufzeichnungen führen!</h2>
+          <p>Ein rotes Plakat mit einem Datenband und der Zeile „Alles protokollieren!“. Im Spiel eine Erinnerung, Dinge schriftlich festzuhalten.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Ende -->
+    <section class="slide" data-slide="7" aria-label="Dank und Codewort">
+      <div class="slide-inner">
+        <div class="card">
+          <svg class="emblem" viewBox="0 0 48 42" aria-hidden="true">
+            <polygon points="24,40 4,6 44,6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          </svg>
+          <h2 class="thanks">Danke</h2>
+          <span class="rule"></span>
+          <p class="lede">Schön, dass du bis zum Ende geschaut hast.</p>
+          <div class="token-box">
+            <p class="token">PILZHEIDE-6</p>
+          </div>
+          <p class="token-help">Schick Robert dieses Codewort, dann weiß er, dass du bis zum Ende geschaut hast.</p>
+          <p class="credits">SIGNALIS © rose-engine / Humble Games<br>Die Plakate werden als Fan-Tribute gezeigt, nicht kommerziell.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="topbar">
+    <button type="button" class="icon-btn" id="mute-btn" aria-pressed="false" aria-label="Hintergrundton aus">
+      <svg id="icon-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M4 10v4h3l4 3V7L7 10H4z"/>
+        <path d="M15 9.5a3.2 3.2 0 0 1 0 5"/>
+        <path d="M17.2 7.2a6 6 0 0 1 0 9.6"/>
+      </svg>
+      <svg id="icon-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" hidden>
+        <path d="M4 10v4h3l4 3V7L7 10H4z"/>
+        <path d="M16 10l4 4M20 10l-4 4"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="bottombar">
+    <button type="button" class="nav-btn" id="prev-btn" disabled>Zurück</button>
+    <div class="progress" aria-live="polite">
+      <div class="dots" id="dots"></div>
+      <span class="count" id="count">1 / 8</span>
+    </div>
+    <button type="button" class="nav-btn" id="next-btn">Weiter</button>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="scanlines"></div>
+  <div class="grain"></div>
+  <div class="flicker"></div>
+  <span class="corner tl"></span>
+  <span class="corner tr"></span>
+  <span class="corner bl"></span>
+  <span class="corner br"></span>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const total = slides.length;
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const countEl = document.getElementById("count");
+      const dotsEl = document.getElementById("dots");
+      const muteBtn = document.getElementById("mute-btn");
+      const iconOn = document.getElementById("icon-on");
+      const iconOff = document.getElementById("icon-off");
+      const stage = document.getElementById("stage");
+
+      let index = 0;
+      let soundOn = true;
+      let audio = null;
+
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement("span");
+        d.className = "dot" + (i === 0 ? " on" : "");
+        dotsEl.appendChild(d);
+      }
+      const dots = Array.from(dotsEl.children);
+
+      function go(n, fromUser) {
+        const next = Math.max(0, Math.min(total - 1, n));
+        if (next === index && slides[index].classList.contains("active")) {
+          return;
+        }
+        slides[index].classList.remove("active");
+        index = next;
+        slides[index].classList.add("active");
+        dots.forEach((d, i) => d.classList.toggle("on", i === index));
+        countEl.textContent = (index + 1) + " / " + total;
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === total - 1;
+        nextBtn.textContent = index === total - 1 ? "Ende" : "Weiter";
+        if (fromUser) clickSound();
+      }
+
+      function next() { if (index < total - 1) go(index + 1, true); }
+      function prev() { if (index > 0) go(index - 1, true); }
+
+      prevBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        prev();
+      });
+      nextBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        next();
+      });
+      muteBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        ensureAudio();
+        soundOn = !soundOn;
+        applyMute();
+      });
+
+      function applyMute() {
+        muteBtn.setAttribute("aria-pressed", soundOn ? "false" : "true");
+        muteBtn.setAttribute("aria-label", soundOn ? "Hintergrundton aus" : "Hintergrundton an");
+        iconOn.hidden = !soundOn;
+        iconOff.hidden = soundOn;
+        if (audio) {
+          const t = audio.ctx.currentTime;
+          audio.master.gain.cancelScheduledValues(t);
+          audio.master.gain.setTargetAtTime(soundOn ? 1 : 0, t, 0.05);
+        }
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          next();
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "Backspace") {
+          e.preventDefault();
+          prev();
+        }
+      });
+
+      /* Tap / click advances, but not when selecting the code word or using controls */
+      let pointer = null;
+      const SWIPE = 45;
+
+      stage.addEventListener("pointerdown", function (e) {
+        if (e.target.closest("button")) return;
+        pointer = { x: e.clientX, y: e.clientY, t: Date.now(), moved: false };
+        ensureAudio();
+      });
+
+      stage.addEventListener("pointermove", function (e) {
+        if (!pointer) return;
+        if (Math.abs(e.clientX - pointer.x) > 8 || Math.abs(e.clientY - pointer.y) > 8) {
+          pointer.moved = true;
+        }
+      });
+
+      function endPointer(e) {
+        if (!pointer) return;
+        const dx = (e.clientX || 0) - pointer.x;
+        const dy = (e.clientY || 0) - pointer.y;
+        const dt = Date.now() - pointer.t;
+        const start = pointer;
+        pointer = null;
+        if (e.target && e.target.closest && (e.target.closest("button") || e.target.closest(".token-box"))) return;
+        if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) next(); else prev();
+          return;
+        }
+        if (!start.moved && dt < 700) {
+          const mid = window.innerWidth * 0.28;
+          if (e.clientX < mid && index > 0) prev();
+          else next();
+        }
+      }
+
+      stage.addEventListener("pointerup", endPointer);
+      stage.addEventListener("pointercancel", function () { pointer = null; });
+
+      /* Prevent iOS scroll bounce from eating swipes */
+      document.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+
+      /* Web Audio: quiet 50 Hz hum after the first gesture, soft click on change */
+      function ensureAudio() {
+        if (audio) {
+          if (audio.ctx.state === "suspended") audio.ctx.resume();
+          return;
+        }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const master = ctx.createGain();
+        master.gain.value = soundOn ? 1 : 0;
+        master.connect(ctx.destination);
+
+        const humGain = ctx.createGain();
+        humGain.gain.value = 0.028;
+        humGain.connect(master);
+
+        function tone(freq, type, vol, detune) {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = type;
+          o.frequency.value = freq;
+          if (detune) o.detune.value = detune;
+          g.gain.value = vol;
+          o.connect(g);
+          g.connect(humGain);
+          o.start();
+          return o;
+        }
+        tone(50, "sine", 1.0, 0);
+        tone(100, "sine", 0.35, 2);
+        tone(150, "sine", 0.08, -2);
+
+        const noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+        const data = noiseBuf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.15;
+        const hiss = ctx.createBufferSource();
+        hiss.buffer = noiseBuf;
+        hiss.loop = true;
+        const hissFilter = ctx.createBiquadFilter();
+        hissFilter.type = "highpass";
+        hissFilter.frequency.value = 800;
+        const hissGain = ctx.createGain();
+        hissGain.gain.value = 0.012;
+        hiss.connect(hissFilter);
+        hissFilter.connect(hissGain);
+        hissGain.connect(master);
+        hiss.start();
+
+        audio = { ctx: ctx, master: master };
+        applyMute();
+      }
+
+      function clickSound() {
+        if (!audio || !soundOn) return;
+        const ctx = audio.ctx;
+        const t = ctx.currentTime;
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        const f = ctx.createBiquadFilter();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(420, t);
+        o.frequency.exponentialRampToValueAtTime(160, t + 0.07);
+        f.type = "lowpass";
+        f.frequency.value = 1800;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.09, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+        o.connect(f);
+        f.connect(g);
+        g.connect(audio.master);
+        o.start(t);
+        o.stop(t + 0.14);
+      }
+
+      document.addEventListener("pointerdown", ensureAudio, { once: true });
+
+      go(0, false);
+    })();
+  </script>
+</body>
+</html>
