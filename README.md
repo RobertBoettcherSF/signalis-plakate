@@ -1,6 +1,6 @@
-# Heidewacht – Plakate aus der Pilzheide
+# Heideblick – Plakate aus der Pilzheide
 
-Eine kleine Bilderschau mit sechs ausgedachten Plakaten einer erfundenen Himmelsbatterie in der Pilzheide bei Walddrehna (Niederlausitz).
+Eine kleine Bilderschau mit sechs ausgedachten Plakaten einer erfundenen Himmelswache in der Pilzheide bei Walddrehna (Niederlausitz).
 
 Einfach die Seite öffnen, dann tippen, klicken, wischen oder die Pfeiltasten nutzen.
 
